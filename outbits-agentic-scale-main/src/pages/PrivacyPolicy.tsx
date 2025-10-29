@@ -1,0 +1,67 @@
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import { useState } from 'react';
+
+type Language = 'en' | 'es' | 'tr' | 'me';
+
+const PrivacyPolicy = () => {
+  const [currentLanguage, setCurrentLanguage] = useState<Language>('en');
+
+  return (
+    <div className="min-h-screen">
+      <Header 
+        currentLanguage={currentLanguage} 
+        onLanguageChange={setCurrentLanguage} 
+      />
+      
+      <main className="pt-20 section-padding">
+        <div className="container-custom">
+          <div className="max-w-4xl mx-auto">
+            <h1 className="text-4xl font-bold mb-8">Privacy Policy</h1>
+            
+            <div className="prose prose-lg max-w-none">
+              <p className="text-muted-foreground mb-6">
+                Last updated: {new Date().toLocaleDateString()}
+              </p>
+              
+              <section className="mb-8">
+                <h2 className="text-2xl font-semibold mb-4">1. Information We Collect</h2>
+                <p className="mb-4">
+                  We collect information you provide directly to us, such as when you create an account, 
+                  fill out a form, or contact us for support.
+                </p>
+              </section>
+
+              <section className="mb-8">
+                <h2 className="text-2xl font-semibold mb-4">2. How We Use Your Information</h2>
+                <p className="mb-4">
+                  We use the information we collect to provide, maintain, and improve our services, 
+                  communicate with you, and comply with legal obligations.
+                </p>
+              </section>
+
+              <section className="mb-8">
+                <h2 className="text-2xl font-semibold mb-4">3. Information Sharing</h2>
+                <p className="mb-4">
+                  We do not sell, trade, or otherwise transfer your personal information to third parties 
+                  without your consent, except as described in this policy.
+                </p>
+              </section>
+
+              <section className="mb-8">
+                <h2 className="text-2xl font-semibold mb-4">4. Contact Us</h2>
+                <p>
+                  If you have any questions about this Privacy Policy, please contact us at info@outbits.net
+                </p>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+      
+      <Footer currentLanguage={currentLanguage} />
+    </div>
+  );
+};
+
+export default PrivacyPolicy;

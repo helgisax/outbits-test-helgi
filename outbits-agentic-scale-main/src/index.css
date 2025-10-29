@@ -1,0 +1,311 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* OUTBITS Design System - All colors, gradients, fonts, etc defined here 
+All colors MUST be HSL.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Core brand colors */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 8%;
+
+    /* Brand palette */
+    --brand-accent: 344 80% 58%; /* #E94577 */
+    --brand-teal: 186 92% 69%; /* #08B8AD */
+    --brand-blue: 196 88% 44%; /* #0095C3 */
+    --brand-gray: 0 0% 70%; /* #B4B4B4 */
+    --brand-gray-dark: 0 0% 47%; /* #787878 */
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(346 76% 64%), hsl(344 80% 58%)); /* #EB5B5C → #E9427D */
+    --gradient-secondary: linear-gradient(135deg, hsl(196 88% 44%), hsl(186 92% 69%)); /* #0095C3 → #08B8AD */
+    --gradient-hero: linear-gradient(135deg, hsl(344 80% 58%), hsl(346 76% 64%), hsl(186 92% 69%));
+
+    /* Design system tokens */
+    --primary: 344 80% 58%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 344 80% 70%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 8%;
+
+    --accent: 186 92% 69%;
+    --accent-foreground: 0 0% 8%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 40%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 344 80% 58%;
+
+    /* Spacing and effects */
+    --radius: 0.75rem;
+    --shadow-sm: 0 1px 2px 0 hsl(var(--foreground) / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(var(--foreground) / 0.1), 0 2px 4px -1px hsl(var(--foreground) / 0.06);
+    --shadow-lg: 0 10px 15px -3px hsl(var(--foreground) / 0.1), 0 4px 6px -2px hsl(var(--foreground) / 0.05);
+    --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.3), 0 8px 32px hsl(var(--primary) / 0.15);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+/* Cyberpunk Grid Animation */
+@keyframes cyber-grid {
+  0% { 
+    transform: translateY(0) scale(1);
+    opacity: 0.1;
+  }
+  50% { 
+    transform: translateY(-20px) scale(1.05);
+    opacity: 0.3;
+  }
+  100% { 
+    transform: translateY(0) scale(1);
+    opacity: 0.1;
+  }
+}
+
+@keyframes neon-pulse {
+  0%, 100% { 
+    opacity: 0.2;
+    filter: blur(1px);
+  }
+  50% { 
+    opacity: 0.8;
+    filter: blur(0px);
+  }
+}
+
+@keyframes particle-float {
+  0% { 
+    transform: translateY(100vh) translateX(0) scale(0);
+    opacity: 0;
+  }
+  10% { 
+    opacity: 1;
+    transform: translateY(90vh) translateX(10px) scale(1);
+  }
+  90% { 
+    opacity: 1;
+    transform: translateY(10vh) translateX(-10px) scale(1);
+  }
+  100% { 
+    transform: translateY(0) translateX(0) scale(0);
+    opacity: 0;
+  }
+}
+
+.cyber-grid {
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(90deg, transparent 24%, rgba(233, 69, 119, 0.1) 25%, rgba(233, 69, 119, 0.1) 26%, transparent 27%, transparent 74%, rgba(8, 184, 173, 0.1) 75%, rgba(8, 184, 173, 0.1) 76%, transparent 77%),
+    linear-gradient(transparent 24%, rgba(233, 69, 119, 0.1) 25%, rgba(233, 69, 119, 0.1) 26%, transparent 27%, transparent 74%, rgba(8, 184, 173, 0.1) 75%, rgba(8, 184, 173, 0.1) 76%, transparent 77%);
+  background-size: 50px 50px;
+  animation: cyber-grid 4s ease-in-out infinite;
+}
+
+.neon-accent {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(233, 69, 119, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(8, 184, 173, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(233, 69, 119, 0.05) 0%, transparent 50%);
+  animation: neon-pulse 3s ease-in-out infinite alternate;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(233, 69, 119, 0.6);
+  border-radius: 50%;
+  animation: particle-float 8s linear infinite;
+}
+
+.particle:nth-child(2) { 
+  left: 10%; 
+  animation-delay: -2s; 
+  background: rgba(8, 184, 173, 0.6);
+}
+.particle:nth-child(3) { 
+  left: 20%; 
+  animation-delay: -4s; 
+}
+.particle:nth-child(4) { 
+  left: 30%; 
+  animation-delay: -1s; 
+  background: rgba(8, 184, 173, 0.6);
+}
+.particle:nth-child(5) { 
+  left: 40%; 
+  animation-delay: -3s; 
+}
+.particle:nth-child(6) { 
+  left: 50%; 
+  animation-delay: -5s; 
+  background: rgba(8, 184, 173, 0.6);
+}
+.particle:nth-child(7) { 
+  left: 60%; 
+  animation-delay: -1.5s; 
+}
+.particle:nth-child(8) { 
+  left: 70%; 
+  animation-delay: -2.5s; 
+  background: rgba(8, 184, 173, 0.6);
+}
+.particle:nth-child(9) { 
+  left: 80%; 
+  animation-delay: -4.5s; 
+}
+.particle:nth-child(10) { 
+  left: 90%; 
+  animation-delay: -0.5s; 
+  background: rgba(8, 184, 173, 0.6);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Montserrat', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  /* RTL Support for Arabic */
+  [dir="rtl"] {
+    direction: rtl;
+  }
+
+  [dir="rtl"] .flex {
+    flex-direction: row-reverse;
+  }
+
+  [dir="rtl"] .space-x-4 > * + * {
+    margin-left: 0;
+    margin-right: 1rem;
+  }
+}
+
+@layer components {
+  /* Hero button variants */
+  .btn-hero {
+    @apply bg-gradient-to-r from-[hsl(var(--primary))] to-[hsl(var(--primary-glow))] 
+           text-primary-foreground px-8 py-4 rounded-lg font-semibold 
+           shadow-[var(--shadow-glow)] hover:shadow-lg 
+           transition-[var(--transition-smooth)] hover:scale-105;
+  }
+
+  .btn-hero-outline {
+    @apply border-2 border-primary text-primary bg-transparent px-8 py-4 rounded-lg 
+           font-semibold hover:bg-primary hover:text-primary-foreground 
+           transition-[var(--transition-smooth)] hover:scale-105;
+  }
+
+  /* Service card styling */
+  .service-card {
+    @apply bg-card border border-border rounded-xl p-6 
+           shadow-[var(--shadow-md)] hover:shadow-[var(--shadow-lg)] 
+           transition-[var(--transition-smooth)] hover:-translate-y-1;
+  }
+
+  /* Section spacing */
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  /* Container max-width */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-[hsl(var(--primary))] to-[hsl(var(--accent))] 
+           bg-clip-text text-transparent;
+  }
+
+  /* Text shadow effect */
+  .text-glow {
+    text-shadow: 
+      0 0 10px rgba(255, 255, 255, 0.3),
+      0 0 20px rgba(255, 255, 255, 0.2);
+  }
+}
